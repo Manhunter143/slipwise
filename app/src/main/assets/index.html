@@ -16,7 +16,7 @@
 :root{
   --bg:#EDF0EE; --paper:#FFFFFF; --ink:#1B2420; --muted:#5E6B66; --line:#D5DCD8;
   --accent:#2446C9; --accent-ink:#FFFFFF; --hi:#F2E24A;
-  --pot-g:#2446C9; --pot-b:#B0417A; --pot-h:#1E7A5A; --pot-e:#C2410C; --pot-f:#6D28D9; --pot-m:#0E7490; --pot-x:#8A6400;
+  --pot-g:#2446C9; --pot-b:#B0417A; --pot-h:#1E7A5A; --pot-e:#C2410C; --pot-f:#6D28D9; --pot-m:#0E7490; --pot-n:#9F1239; --pot-d:#4D7C0F; --pot-l:#7C4A2D; --pot-s:#A21CAF; --pot-t:#475569; --pot-x:#8A6400;
   --good:#1E7F4F; --warn:#A86400; --bad:#C0362C; --shade:rgba(20,28,25,.5);
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -26,7 +26,7 @@
 @media (prefers-color-scheme: dark){:root{
   --bg:#111614; --paper:#1A211E; --ink:#E8EEEB; --muted:#93A19B; --line:#2C3531;
   --accent:#8FA6FF; --accent-ink:#0C1330; --hi:#D9C93A;
-  --pot-g:#8FA6FF; --pot-b:#F08DBE; --pot-h:#5FD3A8; --pot-e:#FB923C; --pot-f:#B79CFF; --pot-m:#5CC8DE; --pot-x:#E0B94A;
+  --pot-g:#8FA6FF; --pot-b:#F08DBE; --pot-h:#5FD3A8; --pot-e:#FB923C; --pot-f:#B79CFF; --pot-m:#5CC8DE; --pot-n:#FDA4AF; --pot-d:#A3D65C; --pot-l:#D49A6A; --pot-s:#F0ABFC; --pot-t:#A8B3C4; --pot-x:#E0B94A;
   --good:#4CC38A; --warn:#E3A33B; --bad:#F07166; --shade:rgba(0,0,0,.65); color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--ink);margin:0}
@@ -46,7 +46,7 @@ p{margin:0}
 .banner{font-size:13px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
 .banner.warn{border-color:var(--warn);color:var(--warn)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
-.dot.groceries{background:var(--pot-g)} .dot.baby{background:var(--pot-b)} .dot.extras{background:var(--pot-x)} .dot.huis{background:var(--pot-h)} .dot.ebucks{background:var(--pot-e)} .dot.fuel{background:var(--pot-f)} .dot.medical{background:var(--pot-m)}
+.dot.groceries{background:var(--pot-g)} .dot.baby{background:var(--pot-b)} .dot.extras{background:var(--pot-x)} .dot.huis{background:var(--pot-h)} .dot.ebucks{background:var(--pot-e)} .dot.fuel{background:var(--pot-f)} .dot.medical{background:var(--pot-m)} .dot.nanny{background:var(--pot-n)} .dot.maid{background:var(--pot-d)} .dot.livingout{background:var(--pot-l)} .dot.homeschool{background:var(--pot-s)} .dot.maintenance{background:var(--pot-t)}
 .potname{display:flex;align-items:center;gap:7px}
 .monthnav{display:flex;align-items:center;gap:4px}
 .monthnav .label{min-width:9.5em;text-align:center;font-size:12px;color:var(--ink)}
@@ -84,6 +84,18 @@ p{margin:0}
 .mini.fuel{border-top:3px solid var(--pot-f)}
 .meter.fuel i{background:var(--pot-f)}
 .mini.medical{border-top:3px solid var(--pot-m)}
+.mini.nanny{border-top:3px solid var(--pot-n)}
+.meter.nanny i{background:var(--pot-n)}
+.mini.maid{border-top:3px solid var(--pot-d)}
+.meter.maid i{background:var(--pot-d)}
+.mini.livingout{border-top:3px solid var(--pot-l)}
+.meter.livingout i{background:var(--pot-l)}
+.mini.homeschool{border-top:3px solid var(--pot-s)}
+.meter.homeschool i{background:var(--pot-s)}
+.mini.maintenance{border-top:3px solid var(--pot-t)}
+.meter.maintenance i{background:var(--pot-t)}
+.quiet-pots{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.quiet-pots span{display:inline-flex;align-items:center;gap:5px}
 .meter.medical i{background:var(--pot-m)}
 .potbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .checkrow{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
@@ -91,7 +103,7 @@ p{margin:0}
 .checkrow span{display:flex;flex-direction:column;gap:2px}
 .checkrow strong{font-weight:600}
 .suggest{margin-top:8px;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:var(--bg)}
-table.year{min-width:640px}
+table.year{min-width:1080px}
 table.year td,table.year th{padding-inline:6px}
 .mini .amt{font-family:var(--f-mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.15}
 .mini .sub{font-size:12px;color:var(--muted)}
@@ -107,8 +119,9 @@ table.year td,table.year th{padding-inline:6px}
 .btn svg{width:20px;height:20px}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible,.item:focus-visible,.seg button:focus-visible,.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.seg.pots{grid-template-columns:1fr 1fr}
-.seg.pots button:last-child{grid-column:1/-1}
+.seg.pots{grid-template-columns:repeat(3,1fr)}
+.seg.pots button{font-size:12.5px;padding-inline:4px}
+.pair .mini.extras:nth-child(odd):last-child{grid-column:1/-1}
 .seg button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px var(--f-body);padding:10px 6px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
 .seg button[aria-pressed="true"]{background:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .seg.two{grid-template-columns:1fr 1fr}
@@ -227,6 +240,11 @@ const POT_LIST=[
   {id:"ebucks",name:"E-Bucks",short:"E-Bucks"},
   {id:"fuel",name:"Fuel",short:"Fuel"},
   {id:"medical",name:"Medical",short:"Medical"},
+  {id:"nanny",name:"Nanny",short:"Nanny"},
+  {id:"maid",name:"Maid",short:"Maid"},
+  {id:"livingout",name:"Living out",short:"Living out"},
+  {id:"homeschool",name:"Kids Homeschool",short:"Homeschool"},
+  {id:"maintenance",name:"Maintenance",short:"Maintenance"},
   {id:"extras",name:"End of month payments",short:"Month-end",noLimit:true}
 ];
 const POTS=Object.fromEntries(POT_LIST.map(p=>[p.id,p]));
@@ -234,7 +252,7 @@ const POT_IDS=POT_LIST.map(p=>p.id);
 const LIMIT_POTS=POT_LIST.filter(p=>!p.noLimit).map(p=>p.id);
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MODELS={"claude-sonnet-5-5":"Claude Sonnet 5.5 (recommended, most accurate, about R0.15–0.25 a slip)","claude-haiku-4-5-20251001":"Claude Haiku 4.5 (cheaper, less accurate, about R0.07 a slip)"};
-const DEFAULTS={groceriesLimit:0,babyLimit:0,huisLimit:0,ebucksLimit:0,fuelLimit:0,medicalLimit:0,babyMode:"monthly",babyFundStart:"",
+const DEFAULTS={groceriesLimit:0,babyLimit:0,huisLimit:0,ebucksLimit:0,fuelLimit:0,medicalLimit:0,nannyLimit:0,maidLimit:0,livingoutLimit:0,homeschoolLimit:0,maintenanceLimit:0,babyMode:"monthly",babyFundStart:"",
   currency:"R",apiKey:"",model:"claude-sonnet-5-5",readerV2:true,setupDone:false,
   homeKey:"",openFrom:"",lastPot:"groceries",filter:"all",dataVersion:0,backedUpVersion:-1,lastAutoBackup:"",galleryCopy:true,openOlder:false};
 const S={settings:Object.assign({},DEFAULTS),expenses:[],tab:"home",sheetView:"month",sheetKey:null,sheetYear:null,ready:false,storageNote:""};
@@ -484,7 +502,12 @@ function homeView(){
   }
 
   // The other pots
-  h+=`<div class="pair">${POT_IDS.filter(id=>id!=="groceries").map(id=>miniCard(list,id,p)).join("")}</div>`;
+  // Pots with no limit and nothing spent this month sit on one quiet line instead of a card each
+  const others=POT_IDS.filter(id=>id!=="groceries");
+  const cardPots=others.filter(id=>id==="extras"||limitOf(id)>0||ofPot(list,id).length);
+  const quiet=others.filter(id=>!cardPots.includes(id));
+  h+=`<div class="pair">${cardPots.map(id=>miniCard(list,id,p)).join("")}</div>`;
+  if(quiet.length)h+=`<div class="quiet-pots"><strong>No slips yet in ${MONTHS[p.start.getMonth()]}:</strong>${quiet.map(id=>`<span>${potDot(id)}${POTS[id].short}</span>`).join("")}</div>`;
 
   h+=`<div class="actions">
     <button class="btn primary wide" id="scan" ${closed?"disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>Snap a slip</button>
@@ -825,9 +848,9 @@ Step 2: "total" = the final amount the customer paid for the goods: the TOTAL / 
 Step 3: "paid" = the payment amount printed on the slip (card amount, or cash tendered minus change). Use null if not shown.
 Step 4: check your digits. If any digit of the total is blurred, cut off, folded or ambiguous (e.g. 1/7, 3/8, 5/6, 0/8), or the totals area is not visible, set "confidence" to "low" and say why in "doubt". Use "high" only when the total is clearly legible.
 Reply with only this JSON:
-{"merchant": "store or payee", "date": "YYYY-MM-DD or null", "totals_lines": ["TOTAL 116.47"], "total": 116.47, "paid": 116.47, "confidence": "high | medium | low", "doubt": "", "pot": "groceries | baby | fuel | medical | extras", "items": [{"name": "item", "amount": 12.99}]}
+{"merchant": "store or payee", "date": "YYYY-MM-DD or null", "totals_lines": ["TOTAL 116.47"], "total": 116.47, "paid": 116.47, "confidence": "high | medium | low", "doubt": "", "pot": "groceries | baby | fuel | medical | maintenance | homeschool | extras", "items": [{"name": "item", "amount": 12.99}]}
 Numbers use a dot for decimals. List up to 30 items (final price per line).
-"pot": "fuel" for fuel or petrol/diesel at a filling station (Engen, Shell, BP, Sasol, Caltex, TotalEnergies, Astron); "medical" for medicine, pharmacy dispensary, doctor, dentist or hospital; "baby" if mainly baby things (nappies, formula, baby food, wipes, baby clothes, baby shops like Baby City); "groceries" if mainly food and household groceries from a supermarket; otherwise "extras".
+"pot": "fuel" for fuel or petrol/diesel at a filling station (Engen, Shell, BP, Sasol, Caltex, TotalEnergies, Astron); "medical" for medicine, pharmacy dispensary, doctor, dentist or hospital; "maintenance" for hardware, building, plumbing, electrical or garden supplies and repairs (Builders, Cashbuild, Leroy Merlin, Chamberlain, hardware stores); "homeschool" for school books, curriculum, educational material or school stationery; "baby" if mainly baby things (nappies, formula, baby food, wipes, baby clothes, baby shops like Baby City); "groceries" if mainly food and household groceries from a supermarket; otherwise "extras".
 If the year is missing, pick the most recent date that is not after today. If this is not a receipt, reply {"error": "not a receipt"}.`;
     const content=[];
     for(const b of parts)content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:await blobToB64(b)}});
